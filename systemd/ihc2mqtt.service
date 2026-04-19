@@ -1,0 +1,23 @@
+[Unit]
+Description=IHC to MQTT Bridge
+After=network.target ihcserver.service mosquitto.service
+Requires=ihcserver.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/ihc2mqtt/ihc2mqtt.py
+WorkingDirectory=/opt/ihc2mqtt
+Restart=always
+RestartSec=5
+User=pi
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=ihc2mqtt
+
+# Environment (optional — set log level via env var)
+Environment=IHC2MQTT_LOG_LEVEL=INFO
+
+[Install]
+WantedBy=multi-user.target

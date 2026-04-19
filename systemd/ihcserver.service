@@ -1,0 +1,20 @@
+[Unit]
+Description=IHC RS485 Server Daemon
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+ExecStart=/opt/ihcserver/ihcserver
+Restart=always
+RestartSec=5
+User=pi
+Group=dialout
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=ihcserver
+
+[Install]
+WantedBy=multi-user.target

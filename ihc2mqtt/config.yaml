@@ -1,0 +1,604 @@
+# ihc2mqtt configuration
+# Generated from IHC rapport generator PDF (IHC Visual 128 I/O, 120B1202)
+#
+# NOTE on I/O numbering:
+#   IHC physical inputs are numbered 1-8 and 11-18 per module.
+#   ihcserver remaps these to logical 1-16:
+#     Physical 01-08 → io 1-8
+#     Physical 11-18 → io 9-16
+#   IHC outputs are numbered 1-8, mapping directly to io 1-8.
+#
+# NOTE on dimmer modules (Output 24V):
+#   Dimmer modules use 4 outputs per channel:
+#     .01 = Turn On / Dim Up    (primary control)
+#     .02 = Turn Off / Slukalt
+#     .03 = Memory 1
+#     .04 = Memory 2
+#   Only primary outputs are mapped below. Dimmer control signals
+#   (Slukalt, Memory) are included but commented out.
+
+ihcserver:
+  host: "127.0.0.1"
+  port: 8081
+  username: ""
+  password: ""
+
+mqtt:
+  host: "127.0.0.1"
+  port: 1883
+  username: ""
+  password: ""
+  client_id: "ihc2mqtt"
+  base_topic: "ihc"
+  discovery_prefix: "homeassistant"
+
+# ══════════════════════════════════════════════════════════════════════════
+# INPUTS — 4 modules (Ein1-Ein4), 16 inputs each
+# All inputs are FUGA svagstroemstryk (low-voltage switches) or sensors.
+# ══════════════════════════════════════════════════════════════════════════
+inputs:
+  # ── Module 1 (Ein1) ──────────────────────────────────────────────────
+  - module: 1
+    io: 1
+    name: "Bryggers mod gang og garage 1"
+    device_class: ""
+  - module: 1
+    io: 2
+    name: "Bryggers mod gang og garage 2"
+    device_class: ""
+  - module: 1
+    io: 3
+    name: "Bryggers mod garage 1"
+    device_class: ""
+  - module: 1
+    io: 4
+    name: "Bryggers mod garage 2"
+    device_class: ""
+  - module: 1
+    io: 5
+    name: "Vaerelse ved bryggers"
+    device_class: ""
+  - module: 1
+    io: 6
+    name: "Bad Lille 1"
+    device_class: ""
+  - module: 1
+    io: 7
+    name: "Bad Lille 2"
+    device_class: ""
+  - module: 1
+    io: 8
+    name: "Vaerelse 8"
+    device_class: ""
+  # Physical 1.11-1.18 → io 9-16
+  - module: 1
+    io: 9
+    name: "Vaerelse 10"
+    device_class: ""
+  - module: 1
+    io: 10
+    name: "Gang 1"
+    device_class: ""
+  - module: 1
+    io: 11
+    name: "Gang 2"
+    device_class: ""
+  - module: 1
+    io: 12
+    name: "Gang 3"
+    device_class: ""
+  - module: 1
+    io: 13
+    name: "Gang 4"
+    device_class: ""
+  - module: 1
+    io: 14
+    name: "Kontor"
+    device_class: ""
+  - module: 1
+    io: 15
+    name: "Bad Stort 1"
+    device_class: ""
+  - module: 1
+    io: 16
+    name: "Bad Stort 2"
+    device_class: ""
+
+  # ── Module 2 (Ein2) ──────────────────────────────────────────────────
+  - module: 2
+    io: 1
+    name: "Stue 1 OV - 4 stk spot"
+    device_class: ""
+  - module: 2
+    io: 2
+    name: "Stue 1 OH - 6 stk spot"
+    device_class: ""
+  - module: 2
+    io: 3
+    name: "Stue 1 NV - Terrasse Spot"
+    device_class: ""
+  - module: 2
+    io: 4
+    name: "Stue 1 NH - Stikkontakter"
+    device_class: ""
+  - module: 2
+    io: 5
+    name: "Stue 2 OV - Spisebord Alrum"
+    device_class: ""
+  - module: 2
+    io: 6
+    name: "Stue 2 OH - 6 Spot Alrum"
+    device_class: ""
+  - module: 2
+    io: 7
+    name: "Stue 2 NV - Koekken + Vaeglamper"
+    device_class: ""
+  - module: 2
+    io: 8
+    name: "Multirum v Vaerelser OV - Spot Ydderkant"
+    device_class: ""
+  # Physical 2.11-2.18 → io 9-16
+  - module: 2
+    io: 9
+    name: "Multirum v Vaerelser OH - Spot Midten"
+    device_class: ""
+  - module: 2
+    io: 10
+    name: "Multirum v Alrum OH - Spot Ydderkant"
+    device_class: ""
+  - module: 2
+    io: 11
+    name: "Multirum v Alrum OV - Spot Midten"
+    device_class: ""
+  - module: 2
+    io: 12
+    name: "Sovevaerelse NH - Pir Off Timer"
+    device_class: ""
+  - module: 2
+    io: 13
+    name: "Sovevaerelse NV - Disable SlukGruppe"
+    device_class: ""
+  - module: 2
+    io: 14
+    name: "Doerklokke"
+    device_class: ""
+  - module: 2
+    io: 15
+    name: "Garage Pir"
+    device_class: "motion"
+  - module: 2
+    io: 16
+    name: "Multirum v Vaerelser NV - Sluk Alt"
+    device_class: ""
+
+  # ── Module 3 (Ein3) ──────────────────────────────────────────────────
+  - module: 3
+    io: 1
+    name: "Garage OH OV - Lampeudtag"
+    device_class: ""
+  - module: 3
+    io: 2
+    name: "Garage OV OH - Lampeudtag"
+    device_class: ""
+  - module: 3
+    io: 3
+    name: "Garage NV - Sluk Alt"
+    device_class: ""
+  - module: 3
+    io: 4
+    name: "Garage NH - Dimmer1 Udendoers Spot"
+    device_class: ""
+  - module: 3
+    io: 5
+    name: "Tyverialarm Aktiv"
+    device_class: "safety"
+  - module: 3
+    io: 6
+    name: "Tyverialarm Alarm"
+    device_class: "safety"
+  - module: 3
+    io: 7
+    name: "Skumringsrelae"
+    device_class: "light"
+  - module: 3
+    io: 8
+    name: "Alrum Spisebord OH - Spot Over Spisebord"
+    device_class: ""
+  # Physical 3.11-3.18 → io 9-16
+  - module: 3
+    io: 9
+    name: "Alrum Spisebord OV - 6 stk Spot Alrum"
+    device_class: ""
+  - module: 3
+    io: 10
+    name: "Alrum Spisebord NH - Vaeglamper"
+    device_class: ""
+  - module: 3
+    io: 11
+    name: "Alrum Spisebord NV - Lys i koekken"
+    device_class: ""
+  - module: 3
+    io: 12
+    name: "Spisestue - 6 stk spot"
+    device_class: ""
+  - module: 3
+    io: 13
+    name: "Alrum Gang OV - Spot Over Spisebord"
+    device_class: ""
+  - module: 3
+    io: 14
+    name: "Alrum Gang NH - Koekken"
+    device_class: ""
+  - module: 3
+    io: 15
+    name: "Alrum Gang NV - Vaeglamper"
+    device_class: ""
+  - module: 3
+    io: 16
+    name: "Pir Sensor Udendoers"
+    device_class: "motion"
+
+  # ── Module 4 (Ein4) ──────────────────────────────────────────────────
+  - module: 4
+    io: 1
+    name: "Bryggers Pir"
+    device_class: "motion"
+  - module: 4
+    io: 2
+    name: "Alrum Pir"
+    device_class: "motion"
+  - module: 4
+    io: 3
+    name: "Entre Pir"
+    device_class: "motion"
+  - module: 4
+    io: 4
+    name: "SlukAlt Signal Fra Home Assistant"
+    device_class: ""
+  - module: 4
+    io: 5
+    name: "Stue Pir"
+    device_class: "motion"
+  - module: 4
+    io: 6
+    name: "Nyt Sovevaerelse OV"
+    device_class: ""
+  - module: 4
+    io: 7
+    name: "Nyt Sovevaerelse OH"
+    device_class: ""
+  - module: 4
+    io: 8
+    name: "Nyt Sovevaerelse NV"
+    device_class: ""
+  # Physical 4.11-4.18 → io 9-16
+  - module: 4
+    io: 9
+    name: "Nyt Sovevaerelse NH"
+    device_class: ""
+  - module: 4
+    io: 10
+    name: "Nyt Vaerelse OV"
+    device_class: ""
+  - module: 4
+    io: 11
+    name: "Nyt Vaerelse OH"
+    device_class: ""
+  - module: 4
+    io: 12
+    name: "Nyt Vaerelse NV"
+    device_class: ""
+  - module: 4
+    io: 13
+    name: "Nyt Vaerelse NH"
+    device_class: ""
+  - module: 4
+    io: 14
+    name: "Depot OV"
+    device_class: ""
+  - module: 4
+    io: 15
+    name: "Depot OH"
+    device_class: ""
+  - module: 4
+    io: 16
+    name: "Depot NV"
+    device_class: ""
+
+# ══════════════════════════════════════════════════════════════════════════
+# OUTPUTS — 9 modules (Eout1-Eout8, Eout10)
+#
+# Dimmer modules (Output 24V): Eout1, Eout2, Eout3, Eout4, Eout8
+#   Each dimmer uses 4 outputs: On/Up, Off/Slukalt, Memory1, Memory2
+#
+# Relay modules (Output 230V): Eout5, Eout6, Eout7, Eout10
+#   Each output is a simple on/off relay
+# ══════════════════════════════════════════════════════════════════════════
+outputs:
+  # ── Module 1 (Eout1) — Dimmer 24V ───────────────────────────────────
+  # Dimmer 1: Udhaeng indkoersel spot
+  - module: 1
+    io: 1
+    name: "Udhaeng Indkoersel Spot - Dimmer On"
+    type: "switch"
+  - module: 1
+    io: 2
+    name: "Udhaeng Indkoersel Spot - Slukalt"
+    type: "switch"
+  - module: 1
+    io: 3
+    name: "Udhaeng Indkoersel Spot - Memory 1"
+    type: "switch"
+  - module: 1
+    io: 4
+    name: "Udhaeng Indkoersel Spot - Memory 2"
+    type: "switch"
+  # Dimmer 2: Stue spot 6 stk
+  - module: 1
+    io: 5
+    name: "Stue Spot 6 stk - Dimmer On"
+    type: "switch"
+  - module: 1
+    io: 6
+    name: "Stue Spot 6 stk - Slukalt"
+    type: "switch"
+  - module: 1
+    io: 7
+    name: "Stue Spot 6 stk - Memory 1"
+    type: "switch"
+  - module: 1
+    io: 8
+    name: "Stue Spot 6 stk - Memory 2"
+    type: "switch"
+
+  # ── Module 2 (Eout2) — Dimmer 24V ───────────────────────────────────
+  # Dimmer 3: Stue spot 4 stk
+  - module: 2
+    io: 1
+    name: "Stue Spot 4 stk - Dimmer On"
+    type: "switch"
+  - module: 2
+    io: 2
+    name: "Stue Spot 4 stk - Slukalt"
+    type: "switch"
+  - module: 2
+    io: 3
+    name: "Stue Spot 4 stk - Memory 1"
+    type: "switch"
+  - module: 2
+    io: 4
+    name: "Stue Spot 4 stk - Memory 2"
+    type: "switch"
+  # Dimmer 4: Alrum 6 stk spot
+  - module: 2
+    io: 5
+    name: "Alrum Spot 6 stk - Dimmer On"
+    type: "switch"
+  - module: 2
+    io: 6
+    name: "Alrum Spot 6 stk - Slukalt"
+    type: "switch"
+  - module: 2
+    io: 7
+    name: "Alrum Spot 6 stk - Memory 1"
+    type: "switch"
+  - module: 2
+    io: 8
+    name: "Alrum Spot 6 stk - Memory 2"
+    type: "switch"
+
+  # ── Module 3 (Eout3) — Dimmer 24V ───────────────────────────────────
+  # Dimmer 5: Alrum 3 spot spisebord
+  - module: 3
+    io: 1
+    name: "Alrum Spot Spisebord - Dimmer On"
+    type: "switch"
+  - module: 3
+    io: 2
+    name: "Alrum Spot Spisebord - Slukalt"
+    type: "switch"
+  - module: 3
+    io: 3
+    name: "Alrum Spot Spisebord - Memory 1"
+    type: "switch"
+  - module: 3
+    io: 4
+    name: "Alrum Spot Spisebord - Memory 2"
+    type: "switch"
+  # Dimmer 6: Gang spot
+  - module: 3
+    io: 5
+    name: "Gang Spot - Dimmer On"
+    type: "switch"
+  - module: 3
+    io: 6
+    name: "Gang Spot - Slukalt"
+    type: "switch"
+  - module: 3
+    io: 7
+    name: "Gang Spot - Memory 1"
+    type: "switch"
+  - module: 3
+    io: 8
+    name: "Gang Spot - Memory 2"
+    type: "switch"
+
+  # ── Module 4 (Eout4) — Dimmer 24V ───────────────────────────────────
+  # Dimmer 7: Terrasse spot i udhaeng
+  - module: 4
+    io: 1
+    name: "Terrasse Spot Udhaeng - Dimmer On"
+    type: "switch"
+  - module: 4
+    io: 2
+    name: "Terrasse Spot Udhaeng - Slukalt"
+    type: "switch"
+  - module: 4
+    io: 3
+    name: "Terrasse Spot Udhaeng - Memory 1"
+    type: "switch"
+  - module: 4
+    io: 4
+    name: "Terrasse Spot Udhaeng - Memory 2"
+    type: "switch"
+  # Dimmer 8: Bad Stort spot loft
+  - module: 4
+    io: 5
+    name: "Bad Stort Spot Loft - Dimmer On"
+    type: "switch"
+  - module: 4
+    io: 6
+    name: "Bad Stort Spot Loft - Slukalt"
+    type: "switch"
+  - module: 4
+    io: 7
+    name: "Bad Stort Spot Loft - Memory 1"
+    type: "switch"
+  - module: 4
+    io: 8
+    name: "Bad Stort Spot Loft - Memory 2"
+    type: "switch"
+
+  # ── Module 5 (Eout5) — Relay 230V ──────────────────────────────────
+  - module: 5
+    io: 1
+    name: "Doerklokke"
+    type: "switch"
+  - module: 5
+    io: 2
+    name: "Terraen v Stue"
+    type: "light"
+  - module: 5
+    io: 3
+    name: "Stue Stikkontakter"
+    type: "switch"
+  - module: 5
+    io: 4
+    name: "Alrum Vaeglamper"
+    type: "light"
+  - module: 5
+    io: 5
+    name: "Bad Stort Spot Over Spejl"
+    type: "light"
+  - module: 5
+    io: 6
+    name: "Bad Stort Lampeudtag + Spot"
+    type: "light"
+  - module: 5
+    io: 7
+    name: "Multirum Spot i Midten"
+    type: "light"
+  - module: 5
+    io: 8
+    name: "Disponibel Multirum"
+    type: "switch"
+
+  # ── Module 6 (Eout6) — Relay 230V ──────────────────────────────────
+  - module: 6
+    io: 1
+    name: "Kontor Lampeudtag + Spot"
+    type: "light"
+  - module: 6
+    io: 2
+    name: "Koekken Lampeudtag + Spot"
+    type: "light"
+  - module: 6
+    io: 3
+    name: "Koekken Spot Under Overskabe"
+    type: "light"
+  - module: 6
+    io: 4
+    name: "Koekkenskabe Spot i Skabe"
+    type: "light"
+  - module: 6
+    io: 5
+    name: "Vaerelse 8 Lampeudtag + Spot"
+    type: "light"
+  - module: 6
+    io: 6
+    name: "Bad Lille Lys Over Spejl"
+    type: "light"
+  - module: 6
+    io: 7
+    name: "Vaerelse 10 Lampeudtag + Spot"
+    type: "light"
+  - module: 6
+    io: 8
+    name: "Bad Lille Lampeudtag + Spot"
+    type: "light"
+
+  # ── Module 7 (Eout7) — Relay 230V ──────────────────────────────────
+  - module: 7
+    io: 1
+    name: "Bryggers Lampeudtag + Spot"
+    type: "light"
+  - module: 7
+    io: 2
+    name: "Bryggers Lys Under Skabe"
+    type: "light"
+  - module: 7
+    io: 3
+    name: "Stue Lampeudtag 2 stk"
+    type: "light"
+  - module: 7
+    io: 4
+    name: "Vaerelse 6 Lampeudtag + Spot"
+    type: "light"
+  - module: 7
+    io: 5
+    name: "Udvendigt Lys Terraen v Garage 1"
+    type: "light"
+  - module: 7
+    io: 6
+    name: "Udvendigt Lys Terraen v Garage 2"
+    type: "light"
+  - module: 7
+    io: 7
+    name: "Garage Lampeudtag 2 stk"
+    type: "light"
+  - module: 7
+    io: 8
+    name: "Garage Lampeudtag 1 stk"
+    type: "light"
+
+  # ── Module 8 (Eout8) — Dimmer 24V ──────────────────────────────────
+  # Dimmer 9: Multirum spot ydderkant
+  - module: 8
+    io: 1
+    name: "Multirum Dimmer9 - Turn On Up"
+    type: "switch"
+  - module: 8
+    io: 2
+    name: "Multirum Dimmer9 - Turn Off Down"
+    type: "switch"
+  - module: 8
+    io: 3
+    name: "Multirum Dimmer9 - Memory 1"
+    type: "switch"
+  - module: 8
+    io: 4
+    name: "Multirum Dimmer9 - Memory 2"
+    type: "switch"
+  - module: 8
+    io: 8
+    name: "SlukAlt Signal til HomeAssistant"
+    type: "switch"
+
+  # ── Module 10 (Eout10) — Relay 230V ────────────────────────────────
+  # NOTE: There is no module 9. Module numbering jumps from 8 to 10.
+  - module: 10
+    io: 1
+    name: "Depot Spot"
+    type: "light"
+  - module: 10
+    io: 2
+    name: "Nyt Vaerelse Spot"
+    type: "light"
+  - module: 10
+    io: 3
+    name: "Tilbygning Disponibel"
+    type: "switch"
+  - module: 10
+    io: 4
+    name: "Nyt Sovevaerelse Spot"
+    type: "light"

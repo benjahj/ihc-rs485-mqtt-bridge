@@ -1,0 +1,10 @@
+# Stable symlink for Waveshare USB-RS485 adapter (FT232RNL)
+# Creates /dev/ttyIHC pointing to the adapter regardless of USB enumeration order.
+#
+# To find your adapter's actual vendor/product IDs:
+#   udevadm info -a -n /dev/ttyUSB0 | grep -E "idVendor|idProduct"
+#
+# Common FT232RNL values: idVendor=0403, idProduct=6001
+# If you have multiple FTDI adapters, add ATTRS{serial}=="XXXXXXXX" to distinguish them.
+
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", SYMLINK+="ttyIHC", MODE="0666"
